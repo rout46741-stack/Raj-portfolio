@@ -27,6 +27,12 @@
 # ============================================================================
 minimumReleaseAge: 1440
 
+# Render builds this workspace with pnpm 12, which requires explicit approval
+# for dependency install scripts. Vite needs esbuild's install step to select
+# the platform binary used by the production build.
+allowBuilds:
+  esbuild: true
+
 minimumReleaseAgeExclude:
   # Exclude @replit scoped packages from the minimum release age check.
   # These are published by Replit and trusted — the supply-chain attack vector
