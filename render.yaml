@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: raj-portfolio-api
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @workspace/api-server run build
+    startCommand: pnpm --filter @workspace/api-server run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: PORTFOLIO_DATA_DIR
+        value: ./artifacts/api-server/data
+      - key: DATABASE_URL
+        sync: false
